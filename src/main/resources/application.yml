@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spring_test
+    username: postgres
+    password: ''
+    hikari:
+      maximum-pool-size: '50'
+      minimum-idle: '10'
+    type: com.zaxxer.hikari.HikariDataSource
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: 'true'
+    hibernate:
+      ddl-auto: update
+  application:
+    name: spring-security-6
+jwtSecret: YGAa0GUwUA8ATa/9ZbuGh2SgIqPIUPME/K0K/Jo+bxM=
+jwtExpired: '600000'

@@ -1,0 +1,51 @@
+# Latihan - Spring Security 6
+
+###
+# @name Welcome
+GET http://localhost:8080
+Authorization: Basic user pass
+
+###
+# @name CSRF
+GET http://localhost:8080/csrf
+Authorization: Basic user pass
+
+###
+# @name User Register
+POST http://localhost:8080/user/register
+X-CSRF-TOKEN: BFcKwgu1HdwlgunR48eT9x9du7D8xJTsxsH2mLZcLbKPFDAqNzFr8zOMKrgIs4iyguqnz3o8ltHLpvHBo_TE-tBqToS2cAka
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "pass"
+}
+
+###
+# @name User Login
+POST http://localhost:8080/user/login
+Authorization: Basic user pass
+X-CSRF-TOKEN: BFcKwgu1HdwlgunR48eT9x9du7D8xJTsxsH2mLZcLbKPFDAqNzFr8zOMKrgIs4iyguqnz3o8ltHLpvHBo_TE-tBqToS2cAka
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "pass"
+}
+
+###
+# @name Get Product
+GET http://localhost:8080/product
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIiwiaXNzIjoiZmFuZG8iLCJpYXQiOjE3NjQyOTYwNDksImV4cCI6MTc2NDI5NjY0OX0.8qhieOpfsVGB1L4rRouRqNg4Aoix38ldGXTEm2ugQEI
+
+###
+# @name Post Product
+POST http://localhost:8080/product
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIiwiaXNzIjoiZmFuZG8iLCJpYXQiOjE3NjQyOTYwNDksImV4cCI6MTc2NDI5NjY0OX0.8qhieOpfsVGB1L4rRouRqNg4Aoix38ldGXTEm2ugQEI
+Content-Type: application/json
+
+{
+  "productId": 3,
+  "productName": "Ipad M3",
+  "price": 7700.0
+}
